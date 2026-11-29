@@ -30,7 +30,7 @@ export default function QuartzBirminghamPage() {
       <section className="lp-hero">
         <div className="lp-hero__inner">
           <p className="section__eyebrow">Kitchen Worktop Experts</p>
-          <h1 className="lp-hero__heading">Dreaming of a quartz kitchen in Birmingham?</h1>
+          <h1 className="lp-hero__heading">Transform your space with quartz worktops</h1>
           <p className="lp-hero__sub">We help you choose your stone and install it. Free quote in 60 seconds, no obligation.</p>
           <div className="lp-hero__compare">
             <BeforeAfterSlider

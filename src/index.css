@@ -2920,8 +2920,10 @@ body[data-intro="hero"] .navbar__burger {
 .reviews__top {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
+  gap: 14px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .reviews__avatar {
@@ -2951,11 +2953,13 @@ body[data-intro="hero"] .navbar__burger {
 
 .reviews__card .reviews__stars {
   display: block;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
   margin-bottom: 12px;
 }
 
 .reviews__text {
+  flex: 1;
   color: var(--color-text);
   font-size: 1rem;
   line-height: 1.65;
@@ -2972,6 +2976,60 @@ body[data-intro="hero"] .navbar__burger {
   }
 }
 
+/* Carousel on all screen sizes: cards scroll sideways and snap into place. */
+.reviews__grid {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 16px;
+  gap: 20px;
+  padding: 4px 16px 16px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.reviews__grid::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews__controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.reviews__arrow {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #1f2d3d;
+  border-radius: 4px;
+  background: #1f2d3d;
+  color: #fbf8f2;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.reviews__arrow:hover {
+  background: #2b3d52;
+}
+
+.reviews__arrow:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.reviews__card {
+  flex: 0 0 min(84%, 360px);
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  scroll-snap-align: start;
+}
+
 @media (max-width: 767px) {
   .reviews {
     padding: 48px 0 56px;
@@ -2982,26 +3040,14 @@ body[data-intro="hero"] .navbar__burger {
   }
 
   .reviews__grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 16px;
     gap: 14px;
-    padding: 4px 16px 12px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .reviews__grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .reviews__card {
-    flex: 0 0 84%;
-    scroll-snap-align: start;
   }
 
   .reviews__card:hover {
     transform: none;
+  }
+
+  .reviews__controls {
+    display: none;
   }
 }
