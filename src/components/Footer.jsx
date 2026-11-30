@@ -54,8 +54,8 @@ export default function Footer() {
             <a href="tel:+441213456789" className="footer__contact-link">
               📞 07389 185503
             </a>
-            <a href="mailto:hello@kitchenworktopexperts.co.uk" className="footer__contact-link">
-              ✉ office@kitchenworktopexperts.co.uk
+            <a href="mailto:info@kitchenworktopexperts.co.uk" className="footer__contact-link">
+              ✉ info@kitchenworktopexperts.co.uk
             </a>
           </div>
         </div>

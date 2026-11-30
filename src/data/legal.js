@@ -4,7 +4,7 @@
 
 export const COMPANY = {
   name: 'Kitchen Worktop Experts',
-  email: 'office@kitchenworktopexperts.co.uk',
+  email: 'info@kitchenworktopexperts.co.uk',
   phone: '07389 185503',
 }
 
