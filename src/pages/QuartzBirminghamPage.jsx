@@ -31,7 +31,7 @@ export default function QuartzBirminghamPage() {
         <div className="lp-hero__inner">
           <p className="section__eyebrow">Kitchen Worktop Experts</p>
           <h1 className="lp-hero__heading">Transform your space with quartz worktops</h1>
-          <p className="lp-hero__sub">We help you choose your stone and install it. Free quote in 60 seconds, no obligation.</p>
+          <p className="lp-hero__sub">Helping Birmingham homeowners transform their space with natural and engineered stone. Free quote in 60 seconds, no obligation.</p>
           <div className="lp-hero__compare">
             <BeforeAfterSlider
               before="/bad-kitchen.jpeg"

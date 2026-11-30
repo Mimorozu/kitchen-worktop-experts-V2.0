@@ -1,11 +1,13 @@
 // src/components/GoogleReviews.jsx
-// Hard-coded Google reviews copied from the Google Business Profile.
-import { useRef } from 'react'
+// Shows Google reviews. Uses live reviews from /api/reviews when that is
+// configured. Otherwise falls back to the list below, which is typed in by hand
+// from the Google Business Profile. Update the fallback when new reviews arrive.
+import { useEffect, useRef, useState } from 'react'
 import { CaretLeft, CaretRight } from '@phosphor-icons/react'
-// Update this list by hand when new reviews arrive.
-const RATING = 5.0
 
-const REVIEWS = [
+const FALLBACK_RATING = 5.0
+
+const FALLBACK_REVIEWS = [
   {
     author: 'Dan Round',
     meta: '1 review',
@@ -44,6 +46,23 @@ function Stars({ count }) {
 
 export default function GoogleReviews() {
   const gridRef = useRef(null)
+  const [live, setLive] = useState(null)
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/reviews')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (!cancelled && json?.reviews?.length) setLive(json)
+      })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [])
+
+  const rating = live?.rating ?? FALLBACK_RATING
+  const reviews = live
+    ? live.reviews.map((r) => ({ ...r, meta: '' }))
+    : FALLBACK_REVIEWS
 
   function scrollByCard(direction) {
     const grid = gridRef.current
@@ -56,19 +75,20 @@ export default function GoogleReviews() {
   return (
     <section className="reviews" aria-label="Google reviews">
       <div className="reviews__head">
-        <span className="reviews__score">{RATING.toFixed(1)}</span>
+        <span className="reviews__score">{rating.toFixed(1)}</span>
         <Stars count={5} />
         <span className="reviews__label">Google reviews</span>
       </div>
 
       <div className="reviews__grid" ref={gridRef}>
-        {REVIEWS.map((r) => (
-          <figure className="reviews__card" key={r.author}>
+        {reviews.map((r, i) => (
+          <figure className="reviews__card" key={`${r.author}-${i}`}>
+            <img className="reviews__g" src="/google-g.png" alt="Google" width="18" height="18" />
             <div className="reviews__top">
               <span className="reviews__avatar" aria-hidden="true">{r.author.charAt(0)}</span>
               <div>
                 <span className="reviews__name">{r.author}</span>
-                <span className="reviews__meta">{r.meta}</span>
+                {r.meta && <span className="reviews__meta">{r.meta}</span>}
               </div>
             </div>
             <Stars count={r.rating} />
