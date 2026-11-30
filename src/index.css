@@ -2954,16 +2954,17 @@ body[data-intro="hero"] .navbar__burger {
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid #1f2d3d;
+  border: 1px solid var(--color-primary);
   border-radius: 4px;
-  background: #1f2d3d;
-  color: #fbf8f2;
+  background: var(--color-primary);
+  color: #1f2d3d;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 .reviews__arrow:hover {
-  background: #2b3d52;
+  background: #d6b47a;
+  border-color: #d6b47a;
 }
 
 .reviews__arrow:focus-visible {
@@ -3075,4 +3076,9 @@ body[data-intro="hero"] .navbar__burger {
   right: 22px;
   width: 18px;
   height: 18px;
+}
+
+/* Landing page only: navy text instead of the site-wide warm near-black. */
+.lp-page {
+  --color-text: #1f2d3d;
 }

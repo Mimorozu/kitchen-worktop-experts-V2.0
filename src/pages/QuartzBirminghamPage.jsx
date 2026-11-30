@@ -19,7 +19,7 @@ export default function QuartzBirminghamPage() {
   const scrollToQuote = () => document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' })
 
   return (
-    <>
+    <div className="lp-page">
       <Seo
         title="Quartz Worktops Birmingham | Free Quote | Kitchen Worktop Experts"
         description="Quartz worktops supplied and fitted in Birmingham and the West Midlands. Free, no-obligation quote from local specialists. Get your estimate in 60 seconds."
@@ -50,6 +50,6 @@ export default function QuartzBirminghamPage() {
 
 
       <QuoteForm />
-    </>
+    </div>
   )
 }

@@ -1,5 +1,6 @@
 // src/components/RecentWorks.jsx
 import { useRef, useState } from 'react'
+import GoogleReviews from './GoogleReviews'
 
 // Placeholder pairings from the existing photo library — swap in real
 // before/after shots from finished jobs once they're available.
@@ -43,6 +44,8 @@ export default function RecentWorks() {
                     </div>
                 ))}
             </div>
+
+            <GoogleReviews />
 
         </section>
     )
