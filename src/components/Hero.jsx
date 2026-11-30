@@ -10,7 +10,7 @@ export default function Hero() {
         Birmingham's Worktop Specialists
         </p>
         <h1 className="hero__headline">
-          Helping Birmingham homeowners transform their space using natural and engineered stone with quartz worktops
+          Let's make your vision a reality
         </h1>
         <p className="hero__sub">
           Quartz, granite & marble from trusted suppliers
