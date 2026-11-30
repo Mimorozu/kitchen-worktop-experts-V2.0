@@ -10,10 +10,10 @@ export default function Hero() {
         Birmingham's Worktop Specialists
         </p>
         <h1 className="hero__headline">
-          Let's make your vision a reality
+          Make your vision a reality
         </h1>
         <p className="hero__sub">
-          Quartz, granite & marble from trusted suppliers
+          Helping Birmingham homeowners transform their space with quartz, granite, marble and ceramic worktops
         </p>
         
         {/* call to action button + scroll to element by ID */}
